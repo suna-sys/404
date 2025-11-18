@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- SEO: official new location -->
+  <link rel="canonical" href="https://enginuity.engineeringhub.engineer/">
+
+  <!-- Automatic redirect after 5 seconds -->
+  <meta http-equiv="refresh" content="5;url=https://enginuity.engineeringhub.engineer/">
+
+  <title>We've moved — Enginuity</title>
+
+  <style>
+    :root{
+      --bg:#f4f6f8;
+      --card:#ffffff;
+      --text:#102233;
+      --muted:#6b7a86;
+      --accent:#0a66c2;
+    }
+    html,body{height:100%;margin:0}
+    body{
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:linear-gradient(180deg,#eef3f8 0%,var(--bg) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      color:var(--text);
+    }
+    .card{
+      max-width:720px;
+      width:100%;
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:0 12px 30px rgba(16,34,51,0.08);
+      padding:36px;
+      text-align:center;
+    }
+    h1{margin:0 0 8px;font-size:1.6rem}
+    p{margin:12px 0;color:var(--muted);line-height:1.5}
+    .btn{
+      display:inline-block;
+      margin-top:14px;
+      padding:10px 18px;
+      background:var(--accent);
+      color:#fff;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+    }
+    .meta{font-size:0.9rem;color:rgba(16,34,51,0.6);margin-top:18px}
+    code{background:#f6f8fa;padding:2px 6px;border-radius:4px;font-size:0.95em}
+  </style>
+
+  <script>
+    // Accessible countdown for users who want to see remaining time
+    let seconds = 5;
+    function startCountdown(){
+      const el = document.getElementById('countdown');
+      if(!el) return;
+      el.textContent = seconds;
+      const id = setInterval(() => {
+        seconds -= 1;
+        if(seconds <= 0){
+          clearInterval(id);
+          // final navigation (meta refresh already set as a fallback)
+          window.location.replace('https://enginuity.engineeringhub.engineer/');
+        } else {
+          el.textContent = seconds;
+        }
+      }, 1000);
+    }
+    window.addEventListener('DOMContentLoaded', startCountdown);
+  </script>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title">We've moved to a new home</h1>
+    <p>
+      Enginuity has permanently moved to a new address. You will be redirected automatically in <span id="countdown">5</span> seconds.
+    </p>
+
+    <p class="meta">
+      If you are not redirected, use the button below or update your bookmarks.
+    </p>
+
+    <a class="btn" href="https://enginuity.engineeringhub.engineer/" rel="noopener">Go to Enginuity</a>
+
+    <p class="meta" style="margin-top:18px;">
+      To change this page, edit <code>index.html</code> in the repository and update the <code>meta refresh</code> or the target URL.
+    </p>
+  </div>
+</body>
+</html>
